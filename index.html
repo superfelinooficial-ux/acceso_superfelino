@@ -9,53 +9,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
-    :root {
-      --brown-main: #8B5E3C; /* Marrón cálido medio */
+    :root{
+      --brown-main: #8B5E3C;    /* marrón cálido medio */
       --brown-dark: #6E452A;
-      --accent-emerald: #10b981;
-      --red-mate: #b91c1c;
+      --red-mate: #b91c1c;      /* rojo mate */
       --red-mate-hover: #7f1d1d;
+      --emerald: #10b981;
     }
-
     html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-      background:#f8fafc; color:#0f172a;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#f8fafc; color:#0f172a; }
 
-    .topbar-backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .container { max-width:1100px; margin:0 auto; padding-left:1rem; padding-right:1rem; }
 
-    .fade-in { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    /* topbar */
+    .topbar { background: var(--brown-main); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .brown-overlay { background-color: rgba(139,94,60,0.56); } /* hero overlay */
+
+    /* fade-in */
+    .fade-in { opacity: 0; transform: translateY(12px); transition: opacity .7s ease, transform .7s ease; }
     .fade-in.show { opacity: 1; transform: translateY(0); }
 
-    .btn-red { background-color: var(--red-mate); color: white; }
+    /* botones */
+    .btn-red { background-color: var(--red-mate); color: white; border: none; }
     .btn-red:hover, .btn-red:focus { background-color: var(--red-mate-hover); }
 
-    .container { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+    /* accesibilidad focus */
+    .btn-red:focus { outline: none; box-shadow: 0 0 0 6px rgba(185,28,28,0.12); }
+
+    /* curso-card */
+    .course-card { background: white; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); overflow: hidden; display:flex; gap:0; }
+
+    /* pequeño ajuste para evitar que topbar/header tapen contenido */
+    :root { --top-offset: 0px; }
+    main { padding-top: calc(var(--top-offset)); }
+
+    /* responsive tweaks */
+    @media (max-width: 640px){
+      .desktop-hide-sm { display: none; }
+      .course-card { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- TOPBAR marrón -->
-  <div id="topbar" class="fixed top-0 inset-x-0 z-50 topbar-backdrop bg-[color:var(--brown-main)] text-white text-sm">
+  <!-- TOPBAR (fija) -->
+  <div id="topbar" class="topbar fixed top-0 inset-x-0 z-50">
     <div class="container flex items-center justify-between gap-4 py-2">
-      <div id="activityMsg" class="flex items-center gap-3 text-sm">
-        <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h8a2 2 0 012 2v2h-2V5H4v10h6v2H4a2 2 0 01-2-2V5z"/><path d="M16 8h1a1 1 0 011 1v6a1 1 0 01-1 1h-6a1 1 0 01-1-1v-1h2v1h4V9h-1V8z"/></svg>
+      <div class="flex items-center gap-3 text-sm">
+        <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M2 5a2 2 0 012-2h8a2 2 0 012 2v2h-2V5H4v10h6v2H4a2 2 0 01-2-2V5z"></path><path d="M16 8h1a1 1 0 011 1v6a1 1 0 01-1 1h-6a1 1 0 01-1-1v-1h2v1h4V9h-1V8z"></path>
+        </svg>
         <span id="activityText" class="font-medium">Cargando actividad…</span>
       </div>
-      <div id="timer" class="font-semibold text-sm flex items-center gap-2">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+
+      <div class="flex items-center gap-2 text-sm font-semibold">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20z"></path></svg>
         <span id="timerText">15:00</span>
       </div>
     </div>
   </div>
 
-  <!-- HEADER -->
-  <header class="sticky top-12 z-40 bg-white/80 backdrop-blur border-b border-slate-200">
+  <!-- HEADER (sticky debajo del topbar) -->
+  <header id="siteHeader" class="sticky top-12 z-40 bg-white/85 backdrop-blur border-b border-slate-200">
     <div class="container flex items-center gap-4 py-4">
       <div class="flex items-center gap-3">
-        <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/Dise%C3%B1o+sin+t%C3%ADtulo+-+2025-07-31T032044.617.png" alt="Super Felino logo" class="w-11 h-11 rounded-lg object-cover">
+        <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/Dise%C3%B1o+sin+t%C3%ADtulo+-+2025-07-31T032044.617.png" alt="Super Felino logo" class="w-12 h-12 rounded-md object-cover">
         <div>
           <div class="text-lg font-extrabold leading-none">Super Felino</div>
           <div class="text-xs text-slate-500 -mt-0.5">Curso online para tutores responsables</div>
@@ -70,157 +90,329 @@
         <a href="#faq" class="hover:text-slate-900">Preguntas</a>
       </nav>
 
-      <div class="ml-4">
-        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold btn-red shadow">
-          Comprar ahora – USD 5
-        </a>
-      </div>
+      <!-- NOTA: no hay botón de compra en el header (reducción de CTAs) -->
     </div>
   </header>
 
-  <!-- HERO: overlay marrón -->
-  <section id="hero" class="relative mt-6">
-    <div class="container relative overflow-hidden rounded-2xl">
-      <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/gato+descansando.png" alt="Gato descansando" class="w-full h-[420px] object-cover rounded-2xl shadow-lg">
-      <div class="absolute inset-0 bg-[color:rgba(139,94,60,0.55)] rounded-2xl flex items-center">
+  <!-- HERO -->
+  <section id="hero" class="relative mt-6 container">
+    <div class="relative rounded-2xl overflow-hidden">
+      <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/gato+descansando.png" alt="Gato descansando" class="w-full h-[420px] object-cover">
+      <div class="absolute inset-0 brown-overlay flex items-center">
         <div class="px-6 py-12 max-w-3xl text-white">
-          <h1 class="mt-2 text-3xl md:text-5xl font-extrabold leading-tight">Tu gato confía en ti. ¿Estás listo para cuidarlo como merece?</h1>
-          <p class="mt-4 text-lg">Curso online con acceso de por vida que te enseña nutrición, comportamiento, primeros auxilios, higiene y recetas naturales.</p>
-          
-          <div class="mt-6 flex flex-col sm:flex-row gap-3">
-            <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="btn-red inline-flex items-center gap-3 px-5 py-3 rounded-2xl font-semibold shadow-lg">
-              Obtener acceso por USD 5
-            </a>
-            <a href="#dolores" class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl font-semibold bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">Ver cómo te ayuda</a>
-          </div>
-          <p class="mt-4 text-sm text-white/80">Pago único • Acceso inmediato • Cupos limitados</p>
+          <div class="inline-block bg-white/10 px-3 py-1 rounded-full text-sm">Nuevo · Acceso de por vida</div>
+          <h1 class="mt-6 text-3xl md:text-5xl font-extrabold leading-tight">Tu gato confía en ti. ¿Estás listo para cuidarlo como merece?</h1>
+          <p class="mt-4 text-lg text-white/90">Curso online con acceso de por vida que te enseña nutrición, comportamiento, primeros auxilios, higiene y recetas naturales.</p>
+          <p class="mt-4 text-sm text-white/80">Pago único • Acceso inmediato • Cupos limitados • Sin pagos mensuales</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="container py-12 space-y-16">
+  <!-- Course card (imagen del curso + resumen) -->
+  <main class="container py-10">
+    <section class="course-card fade-in">
+      <!-- imagen del curso (proporcionada) -->
+      <div class="w-1/3 min-w-[220px]">
+        <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/Dise%C3%B1o+sin+t%C3%ADtulo+-+2025-07-31T032044.617.png" alt="Portada Super Felino" class="w-full h-full object-cover">
+      </div>
+
+      <!-- resumen -->
+      <div class="p-6 flex-1">
+        <h2 class="text-2xl font-extrabold">Super Felino — Curso esencial para dueños de gatos</h2>
+        <p class="mt-3 text-slate-700">Un curso práctico, claro y cariñoso para que aprendas a cuidar la salud física y emocional de tu gato sin complicaciones. Lecciones cortas, métodos comprobables y materiales descargables.</p>
+
+        <div class="mt-4 flex flex-wrap gap-3 items-center">
+          <div class="px-3 py-1 rounded-full text-sm font-semibold" style="background:#fff6f6;border:1px solid rgba(185,28,28,0.06);color:var(--red-mate)">Pago único — USD 5</div>
+          <div class="px-3 py-1 rounded-full text-sm font-medium" style="background:#f0fdf4;border:1px solid rgba(16,185,129,0.06);color:var(--emerald)">Acceso de por vida</div>
+          <div class="px-3 py-1 rounded-full text-sm font-medium bg-slate-50">Materiales descargables</div>
+        </div>
+
+        <div class="mt-6 text-sm text-slate-600">
+          <p><strong>Ideal si:</strong> tu gato tiene cambios de apetito, estrés por casa nueva, problemas de higiene o si quieres recetas caseras seguras y comprobadas.</p>
+        </div>
+
+        <div class="mt-6 text-sm text-slate-600">
+          <p><strong>Cómo funciona:</strong> módulos en video + PDFs descargables + comunidad privada. Accedes desde cualquier dispositivo y repites las lecciones cuando quieras.</p>
+        </div>
+
+        <!-- NOTA: NO hay botón de compra aquí (reducción de CTAs). -->
+      </div>
+    </section>
+  </main>
+
+  <!-- MAIN CONTENT (secciones completas, con menos CTAs) -->
+  <main class="container pb-24 space-y-12">
 
     <!-- DOLORES -->
     <section id="dolores" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
-      <h2 class="text-2xl md:text-3xl font-extrabold">Atacamos tus dolores y miedos (con soluciones claras)</h2>
-      <p class="mt-2 text-slate-600">Te damos respuestas prácticas y rápidas para que tu gato esté mejor desde hoy.</p>
+      <h3 class="text-2xl font-extrabold">Atacamos tus dolores y miedos (con soluciones claras)</h3>
+      <p class="mt-2 text-slate-600">No más dudas ni experimentos: acciones concretas que mejoran la vida de tu gato y te dan tranquilidad como tutor.</p>
 
       <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Mi gato no come bien</h3>
-          <p class="mt-2 text-slate-600">Nutrición práctica y cómo leer etiquetas sin confusión.</p>
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Mi gato no come bien</h4>
+          <p class="mt-2 text-slate-600">Dietas equilibradas, alternativas seguras y cómo interpretar etiquetas para evitar deficiencias.</p>
         </article>
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Arañazos, marcaje y estrés</h3>
-          <p class="mt-2 text-slate-600">Rutinas y juegos que reducen ansiedad y conductas agresivas.</p>
+
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Arañazos y estrés</h4>
+          <p class="mt-2 text-slate-600">Estrategias de enriquecimiento, rutinas de juego y adaptaciones del hogar para reducir estrés y conductas agresivas.</p>
         </article>
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Emergencias</h3>
-          <p class="mt-2 text-slate-600">Primeros auxilios felinos: qué hacer y cuándo ir al veterinario.</p>
+
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Emergencias</h4>
+          <p class="mt-2 text-slate-600">Señales de alarma, primeros pasos y cómo armar un botiquín felino práctico.</p>
         </article>
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Higiene y entorno</h3>
-          <p class="mt-2 text-slate-600">Organización del arenero, cepillado y limpieza diaria.</p>
+
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Higiene y entorno</h4>
+          <p class="mt-2 text-slate-600">Areneros, cepillados, control de parásitos y limpieza que evita problemas de salud.</p>
         </article>
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Recetas naturales seguras</h3>
-          <p class="mt-2 text-slate-600">Snacks caseros que fortalecen su salud.</p>
+
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Recetas naturales seguras</h4>
+          <p class="mt-2 text-slate-600">Snacks y complementos caseros pensados para la salud felina (sin ingredientes peligrosos).</p>
         </article>
-        <article class="p-4 border border-slate-100 rounded-lg">
-          <h3 class="font-semibold">Poco tiempo</h3>
-          <p class="mt-2 text-slate-600">Lecciones cortas y claras, disponibles 24/7.</p>
+
+        <article class="p-4 rounded-lg border border-slate-100">
+          <h4 class="font-semibold">Poco tiempo</h4>
+          <p class="mt-2 text-slate-600">Lecciones cortas y accionables: 10–15 minutos por tema para aplicar hoy mismo.</p>
         </article>
       </div>
 
       <div class="mt-6 bg-emerald-50 border border-emerald-200 rounded-lg p-4 flex items-start gap-4">
         <div class="text-2xl">✅</div>
-        <p><strong>Resultado:</strong> un gato más sano y un tutor más tranquilo.</p>
+        <div class="text-emerald-900"><strong>Resultado:</strong> un gato más sano y un tutor más seguro — sin gastar de más ni improvisar.</div>
       </div>
     </section>
 
-    <!-- CONTENIDO -->
+    <!-- QUÉ INCLUYE -->
     <section id="contenido" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
-      <h2 class="text-2xl md:text-3xl font-extrabold">¿Qué incluye el curso?</h2>
-      <p class="mt-2 text-slate-600">Todo lo que necesitas para cuidar a tu felino con seguridad y cariño.</p>
+      <h3 class="text-2xl font-extrabold">¿Qué incluye el curso?</h3>
+      <p class="mt-2 text-slate-600">Contenido diseñado para la vida real: directo, visual y aplicable desde la primera lección.</p>
 
-      <ul class="mt-6 space-y-3 text-slate-700">
-        <li>• <strong>Nutrición felina:</strong> dietas equilibradas y alimentos seguros.</li>
-        <li>• <strong>Comportamiento:</strong> entender su lenguaje corporal.</li>
-        <li>• <strong>Primeros auxilios:</strong> protocolo básico y prevención.</li>
-        <li>• <strong>Higiene y entorno:</strong> hábitos limpios y confortables.</li>
-        <li>• <strong>Recetas naturales:</strong> snacks saludables y sin químicos.</li>
-      </ul>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div>
+          <h4 class="font-semibold">Módulos destacados</h4>
+          <ul class="mt-3 space-y-2 text-slate-700">
+            <li>• <strong>Módulo 1:</strong> La bienvenida — adaptación y primeras 72 horas.</li>
+            <li>• <strong>Módulo 2:</strong> Frutas y verduras seguras.</li>
+            <li>• <strong>Módulo 3:</strong> Recetas caseras y snacks seguros.</li>
+            <li>• <strong>Módulo 4:</strong> Dietas BARF y transiciones seguras.</li>
+            <li>• <strong>Módulo 5:</strong> Higiene Felina — arenero, cepillado y cuidado de uñas.</li>
+            <li>• <strong>Módulo 6:</strong> Primeros Auxilios y botiquín básico.</li>
+            <li>• <strong>Módulo 7:</strong> Taller práctico de manualidades y enriquecimiento.</li>
+            <li>• <strong>Módulo 8:</strong> Cómo pasar de croquetas a BARF sin errores.</li>
+            <li>• <strong>Módulo 9:</strong> Materiales descargables (plantillas y guías).</li>
+            <li>• <strong>Módulo 10:</strong> Psicología felina — señales y rutinas.</li>
+            <li>• <strong>Módulo 11:</strong> Botiquín felino completo.</li>
+            <li>• <strong>Módulo 12:</strong> Calendario de vacunación y seguimiento.</li>
+          </ul>
+        </div>
 
-      <div class="mt-6">
-        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="btn-red inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold shadow">Quiero el curso por USD 5</a>
+        <div>
+          <h4 class="font-semibold">Formato y acceso</h4>
+          <p class="mt-3 text-slate-600">Videos paso a paso, resúmenes en PDF y hojas prácticas. Acceso desde el navegador en cualquier dispositivo. Comunidad privada para resolver dudas y apoyo entre tutores. Certificado al completar el curso.</p>
+
+          <h4 class="mt-6 font-semibold">Resultados que puedes esperar</h4>
+          <ul class="mt-3 space-y-2 text-slate-700">
+            <li>• Menos visitas al vet por problemas de alimentación (por ajustes de dieta).</li>
+            <li>• Menos comportamientos estresantes gracias a rutinas de enriquecimiento.</li>
+            <li>• Sentirte seguro/a ante una emergencia leve y saber cuándo acudir al veterinario.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- TESTIMONIOS (sin CTA cuadro) -->
+    <!-- BENEFICIOS (ventas suaves) -->
+    <section class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h3 class="text-2xl font-extrabold">Beneficios claves</h3>
+      <div class="mt-4 grid md:grid-cols-3 gap-6">
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Ahorra tiempo</h4>
+          <p class="mt-2 text-slate-600">Lecciones prácticas para aplicar hoy y ver cambios en semanas.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Tranquilidad</h4>
+          <p class="mt-2 text-slate-600">Sabrás reconocer señales y tomar decisiones más seguras por tu gato.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Economía</h4>
+          <p class="mt-2 text-slate-600">Un solo pago de por vida: acceso a actualizaciones y materiales sin cargos mensuales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BONOS (breve) -->
+    <section id="bonos" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h3 class="text-2xl font-extrabold">Bonos por inscribirte hoy</h3>
+      <div class="mt-4 grid md:grid-cols-3 gap-6">
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Plantillas de menús</h4>
+          <p class="mt-2 text-slate-600">Planes listos según edad y nivel de actividad.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Checklist de emergencia</h4>
+          <p class="mt-2 text-slate-600">Todo lo que tu botiquín debe tener y cómo usarlo.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">Comunidad privada</h4>
+          <p class="mt-2 text-slate-600">Soporte y experiencias compartidas entre tutores.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS (más completos) -->
     <section id="testimonios" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
-      <h2 class="text-2xl md:text-3xl font-extrabold">Historias reales de tutores felinos</h2>
+      <h3 class="text-2xl font-extrabold">Historias reales de tutores felinos</h3>
       <div class="mt-6 grid md:grid-cols-3 gap-6">
-        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
-          <blockquote>“Dejó de vomitar. Más activo y feliz.”</blockquote>
-          <figcaption class="mt-3 text-sm text-slate-500">María – México</figcaption>
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Mi gato dejó de vomitar tras ajustar su dieta. Las instrucciones son claras y fáciles de seguir.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">María – México</figcaption>
         </figure>
-        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
-          <blockquote>“Menos arañazos, más calma.”</blockquote>
-          <figcaption class="mt-3 text-sm text-slate-500">Jordi – España</figcaption>
-        </figure>
-        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
-          <blockquote>“Aprendí primeros auxilios felinos.”</blockquote>
-          <figcaption class="mt-3 text-sm text-slate-500">Ana – Argentina</figcaption>
-        </figure>
-      </div>
 
-      <div class="mt-8 text-center">
-        <p class="text-lg font-semibold text-[color:var(--brown-main)]">Tu gato confía en ti. ¿Estás listo para cuidarlo como merece?</p>
-        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="mt-3 btn-red inline-flex items-center gap-2 px-8 py-3 rounded-2xl font-semibold text-white shadow-lg">Entrar ahora – USD 5</a>
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Las rutinas y los juguetes que enseñan aquí cambiaron nuestro día a día. Menos estrés y más cariño.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Jordi – España</figcaption>
+        </figure>
+
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Gracias al módulo de primeros auxilios pude reaccionar rápido cuando mi gato se lastimó. Muy útil y práctico.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Ana – Argentina</figcaption>
+        </figure>
+
+        <!-- testimonios adicionales -->
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Las recetas son fáciles y mi gato las disfruta. Me siento más segura alimentándolo.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Camila – Chile</figcaption>
+        </figure>
+
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Mejoró la convivencia entre mis dos gatos gracias a los cambios simples del curso.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Luis – Perú</figcaption>
+        </figure>
+
+        <figure class="p-5 bg-slate-50 rounded-lg">
+          <blockquote class="text-slate-700">“Muy práctico, directo y con recursos que puedes descargar y usar.”</blockquote>
+          <figcaption class="mt-4 text-sm text-slate-500">Andrés – Colombia</figcaption>
+        </figure>
       </div>
     </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h3 class="text-2xl font-extrabold">Preguntas frecuentes</h3>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">¿El acceso es de por vida?</h4>
+          <p class="mt-2 text-slate-700">Sí. Pagas una sola vez (USD 5) y mantienes acceso de por vida, con futuras actualizaciones incluidas.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">¿Sirve para gatos de cualquier edad?</h4>
+          <p class="mt-2 text-slate-700">Sí. Ofrecemos pautas específicas para gatitos, adultos y seniors.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">¿Necesito experiencia previa?</h4>
+          <p class="mt-2 text-slate-700">No. Empezamos desde lo esencial y avanzamos hacia soluciones prácticas.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-lg">
+          <h4 class="font-semibold">¿Qué pasa si tengo dudas?</h4>
+          <p class="mt-2 text-slate-700">Accedes a la comunidad privada para resolver preguntas y compartir experiencias.</p>
+        </div>
+      </div>
+
+      <!-- BOTÓN FINAL (único botón de compra dentro del contenido) -->
+      <div class="mt-8 text-center">
+        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl font-semibold text-white btn-red shadow-lg">
+          Entrar ahora – USD 5
+        </a>
+        <p class="mt-3 text-xs text-slate-500">Cupos limitados • Acceso inmediato tras el pago • Sin mensualidades</p>
+      </div>
+    </section>
+
   </main>
 
+  <!-- BOTÓN PRINCIPAL ANCLADO (solo 1) - fijo en la esquina inferior derecha (móvil: centrado en bottom) -->
+  <div class="fixed z-50" style="right:1rem; bottom:1rem;">
+    <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="inline-flex items-center gap-3 px-4 py-3 rounded-full font-semibold text-white btn-red shadow-lg md:px-5 md:py-3" aria-label="Comprar Super Felino">
+      <!-- icono pequeño -->
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"></path></svg>
+      Quiero el curso por USD 5
+    </a>
+  </div>
+
+  <!-- FOOTER -->
   <footer class="mt-12 py-8 text-sm text-slate-500 text-center">
-    © <span id="year"></span> Super Felino — Hecho con cariño para tutores responsables.
+    <div class="container">
+      © <span id="year"></span> Super Felino — Hecho con cariño para tutores responsables.
+    </div>
   </footer>
 
+  <!-- SCRIPTS: timer, actividad simulada, fade-in, spacing -->
   <script>
+    /* Year */
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Temporizador
-    (function(){
-      let s = 15*60; const el=document.getElementById('timerText');
-      const tick=()=>{const m=Math.floor(s/60).toString().padStart(2,'0');const ss=(s%60).toString().padStart(2,'0');el.textContent=`${m}:${ss}`;s=s>0?s-1:15*60;}
-      tick();setInterval(tick,1000);
+    /* Ajuste de offset: calcula espacio topbar + header para no tapar contenido */
+    (function adjustTopOffset(){
+      function apply(){
+        const topbar = document.getElementById('topbar');
+        const header = document.getElementById('siteHeader');
+        const total = ((topbar?.offsetHeight || 0) + (header?.offsetHeight || 0) + 18);
+        document.documentElement.style.setProperty('--top-offset', total + 'px');
+      }
+      window.addEventListener('load', apply);
+      window.addEventListener('resize', apply);
+      apply();
     })();
 
-    // Actividad simulada
+    /* CONTADOR 15 MIN (reinicia al recargar) */
     (function(){
-      const el=document.getElementById('activityText');
-      const n=["María","José","Laura","Carlos","Ana","Miguel","Lucía","David","Fernanda","Andrés","Sofía","Daniel","Paula","Jorge","Camila","Valentina","Luis","Rosa","Alejandro","Marta"];
-      const c=["México","Argentina","Chile","España","Colombia","Perú","Ecuador","Uruguay","Bolivia","Venezuela","Costa Rica","Guatemala","El Salvador","Panamá","Paraguay","Honduras","Brasil","Nicaragua","Rep. Dominicana","Filipinas"];
-      let last='';
-      function pick(){
-        const combo=`${n[Math.floor(Math.random()*n.length)]} (${c[Math.floor(Math.random()*c.length)]})`;
-        if(combo===last)return pick();last=combo;return combo;
-      }
-      function act(){
-        const verbs=["acaba de adquirir Super Felino 🐾","se ha inscrito","compró el curso","aseguró su acceso","terminó su compra"];
-        el.textContent=`${pick()} ${verbs[Math.floor(Math.random()*verbs.length)]}`;
-        el.style.opacity=0;setTimeout(()=>el.style.opacity=1,150);
-      }
-      act();setInterval(act,6500);
+      let secondsLeft = 15*60;
+      const el = document.getElementById('timerText');
+      function fmt(s){ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+      function tick(){ el.textContent = fmt(secondsLeft); secondsLeft = secondsLeft>0 ? secondsLeft-1 : 15*60; }
+      tick(); setInterval(tick, 1000);
     })();
 
-    // Fade in
+    /* MENSAJES SIMULADOS (20 combos, evita repetición inmediata) */
     (function(){
-      const obs=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('show');})},{threshold:0.15});
-      document.querySelectorAll('.fade-in').forEach(x=>obs.observe(x));
+      const el = document.getElementById('activityText');
+      const names = ["María","José","Laura","Carlos","Ana","Miguel","Lucía","David","Fernanda","Andrés","Sofía","Daniel","Paula","Jorge","Camila","Valentina","Luis","Rosa","Alejandro","Marta"];
+      const countries = ["México","Argentina","Chile","España","Colombia","Perú","Ecuador","Uruguay","Bolivia","Venezuela","Costa Rica","Guatemala","El Salvador","Panamá","Paraguay","Honduras","Brasil","Nicaragua","Rep. Dominicana","Filipinas"];
+      const verbs = ["acaba de adquirir Super Felino 🐾","se ha inscrito","compró el curso","aseguró su acceso","completó su inscripción"];
+      let last = '';
+      function pickCombo(){
+        const n = names[Math.floor(Math.random()*names.length)];
+        const c = countries[Math.floor(Math.random()*countries.length)];
+        const combo = `${n} (${c})`;
+        if(combo === last) return pickCombo();
+        last = combo;
+        return combo;
+      }
+      function update(){
+        const combo = pickCombo();
+        const v = verbs[Math.floor(Math.random()*verbs.length)];
+        el.style.opacity = 0;
+        setTimeout(()=> {
+          el.textContent = `${combo} ${v}`;
+          el.style.opacity = 1;
+        }, 120);
+      }
+      update();
+      setInterval(update, 6500);
+    })();
+
+    /* Fade-in por secciones */
+    (function(){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting) entry.target.classList.add('show');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
     })();
   </script>
 </body>
 </html>
-
