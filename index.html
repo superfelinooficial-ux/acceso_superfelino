@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Super Felino – Curso online para tutores responsables (Pago único de por vida – USD 5)</title>
+  <meta name="description" content="Super Felino: curso online para dueños de gatos. Nutrición, comportamiento, primeros auxilios, higiene y recetas. Pago único de por vida — USD 5." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brown-main: #8B5E3C; /* Marrón cálido medio */
+      --brown-dark: #6E452A;
+      --accent-emerald: #10b981;
+      --red-mate: #b91c1c;
+      --red-mate-hover: #7f1d1d;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:#f8fafc; color:#0f172a;
+    }
+
+    .topbar-backdrop { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+    .fade-in { opacity: 0; transform: translateY(10px); transition: opacity .7s ease, transform .7s ease; }
+    .fade-in.show { opacity: 1; transform: translateY(0); }
+
+    .btn-red { background-color: var(--red-mate); color: white; }
+    .btn-red:hover, .btn-red:focus { background-color: var(--red-mate-hover); }
+
+    .container { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR marrón -->
+  <div id="topbar" class="fixed top-0 inset-x-0 z-50 topbar-backdrop bg-[color:var(--brown-main)] text-white text-sm">
+    <div class="container flex items-center justify-between gap-4 py-2">
+      <div id="activityMsg" class="flex items-center gap-3 text-sm">
+        <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 20 20"><path d="M2 5a2 2 0 012-2h8a2 2 0 012 2v2h-2V5H4v10h6v2H4a2 2 0 01-2-2V5z"/><path d="M16 8h1a1 1 0 011 1v6a1 1 0 01-1 1h-6a1 1 0 01-1-1v-1h2v1h4V9h-1V8z"/></svg>
+        <span id="activityText" class="font-medium">Cargando actividad…</span>
+      </div>
+      <div id="timer" class="font-semibold text-sm flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+        <span id="timerText">15:00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-12 z-40 bg-white/80 backdrop-blur border-b border-slate-200">
+    <div class="container flex items-center gap-4 py-4">
+      <div class="flex items-center gap-3">
+        <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/Dise%C3%B1o+sin+t%C3%ADtulo+-+2025-07-31T032044.617.png" alt="Super Felino logo" class="w-11 h-11 rounded-lg object-cover">
+        <div>
+          <div class="text-lg font-extrabold leading-none">Super Felino</div>
+          <div class="text-xs text-slate-500 -mt-0.5">Curso online para tutores responsables</div>
+        </div>
+      </div>
+
+      <nav class="ml-auto hidden md:flex items-center gap-6 text-slate-600 font-medium">
+        <a href="#dolores" class="hover:text-slate-900">Qué resuelve</a>
+        <a href="#contenido" class="hover:text-slate-900">Contenido</a>
+        <a href="#bonos" class="hover:text-slate-900">Bonos</a>
+        <a href="#testimonios" class="hover:text-slate-900">Testimonios</a>
+        <a href="#faq" class="hover:text-slate-900">Preguntas</a>
+      </nav>
+
+      <div class="ml-4">
+        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold btn-red shadow">
+          Comprar ahora – USD 5
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO: overlay marrón -->
+  <section id="hero" class="relative mt-6">
+    <div class="container relative overflow-hidden rounded-2xl">
+      <img src="https://f005.backblazeb2.com/file/BACKUP-DE-IMAGENES/4+PATAS/gato+descansando.png" alt="Gato descansando" class="w-full h-[420px] object-cover rounded-2xl shadow-lg">
+      <div class="absolute inset-0 bg-[color:rgba(139,94,60,0.55)] rounded-2xl flex items-center">
+        <div class="px-6 py-12 max-w-3xl text-white">
+          <h1 class="mt-2 text-3xl md:text-5xl font-extrabold leading-tight">Tu gato confía en ti. ¿Estás listo para cuidarlo como merece?</h1>
+          <p class="mt-4 text-lg">Curso online con acceso de por vida que te enseña nutrición, comportamiento, primeros auxilios, higiene y recetas naturales.</p>
+          
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="btn-red inline-flex items-center gap-3 px-5 py-3 rounded-2xl font-semibold shadow-lg">
+              Obtener acceso por USD 5
+            </a>
+            <a href="#dolores" class="inline-flex items-center gap-3 px-5 py-3 rounded-2xl font-semibold bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20">Ver cómo te ayuda</a>
+          </div>
+          <p class="mt-4 text-sm text-white/80">Pago único • Acceso inmediato • Cupos limitados</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container py-12 space-y-16">
+
+    <!-- DOLORES -->
+    <section id="dolores" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Atacamos tus dolores y miedos (con soluciones claras)</h2>
+      <p class="mt-2 text-slate-600">Te damos respuestas prácticas y rápidas para que tu gato esté mejor desde hoy.</p>
+
+      <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Mi gato no come bien</h3>
+          <p class="mt-2 text-slate-600">Nutrición práctica y cómo leer etiquetas sin confusión.</p>
+        </article>
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Arañazos, marcaje y estrés</h3>
+          <p class="mt-2 text-slate-600">Rutinas y juegos que reducen ansiedad y conductas agresivas.</p>
+        </article>
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Emergencias</h3>
+          <p class="mt-2 text-slate-600">Primeros auxilios felinos: qué hacer y cuándo ir al veterinario.</p>
+        </article>
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Higiene y entorno</h3>
+          <p class="mt-2 text-slate-600">Organización del arenero, cepillado y limpieza diaria.</p>
+        </article>
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Recetas naturales seguras</h3>
+          <p class="mt-2 text-slate-600">Snacks caseros que fortalecen su salud.</p>
+        </article>
+        <article class="p-4 border border-slate-100 rounded-lg">
+          <h3 class="font-semibold">Poco tiempo</h3>
+          <p class="mt-2 text-slate-600">Lecciones cortas y claras, disponibles 24/7.</p>
+        </article>
+      </div>
+
+      <div class="mt-6 bg-emerald-50 border border-emerald-200 rounded-lg p-4 flex items-start gap-4">
+        <div class="text-2xl">✅</div>
+        <p><strong>Resultado:</strong> un gato más sano y un tutor más tranquilo.</p>
+      </div>
+    </section>
+
+    <!-- CONTENIDO -->
+    <section id="contenido" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h2 class="text-2xl md:text-3xl font-extrabold">¿Qué incluye el curso?</h2>
+      <p class="mt-2 text-slate-600">Todo lo que necesitas para cuidar a tu felino con seguridad y cariño.</p>
+
+      <ul class="mt-6 space-y-3 text-slate-700">
+        <li>• <strong>Nutrición felina:</strong> dietas equilibradas y alimentos seguros.</li>
+        <li>• <strong>Comportamiento:</strong> entender su lenguaje corporal.</li>
+        <li>• <strong>Primeros auxilios:</strong> protocolo básico y prevención.</li>
+        <li>• <strong>Higiene y entorno:</strong> hábitos limpios y confortables.</li>
+        <li>• <strong>Recetas naturales:</strong> snacks saludables y sin químicos.</li>
+      </ul>
+
+      <div class="mt-6">
+        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="btn-red inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-semibold shadow">Quiero el curso por USD 5</a>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS (sin CTA cuadro) -->
+    <section id="testimonios" class="fade-in bg-white p-6 rounded-2xl ring-1 ring-slate-100 shadow-sm">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Historias reales de tutores felinos</h2>
+      <div class="mt-6 grid md:grid-cols-3 gap-6">
+        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
+          <blockquote>“Dejó de vomitar. Más activo y feliz.”</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">María – México</figcaption>
+        </figure>
+        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
+          <blockquote>“Menos arañazos, más calma.”</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">Jordi – España</figcaption>
+        </figure>
+        <figure class="p-5 bg-slate-50 rounded-lg ring-1 ring-slate-100">
+          <blockquote>“Aprendí primeros auxilios felinos.”</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">Ana – Argentina</figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-8 text-center">
+        <p class="text-lg font-semibold text-[color:var(--brown-main)]">Tu gato confía en ti. ¿Estás listo para cuidarlo como merece?</p>
+        <a href="https://pay.hotmart.com/K99186524T?checkoutMode=10" class="mt-3 btn-red inline-flex items-center gap-2 px-8 py-3 rounded-2xl font-semibold text-white shadow-lg">Entrar ahora – USD 5</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-12 py-8 text-sm text-slate-500 text-center">
+    © <span id="year"></span> Super Felino — Hecho con cariño para tutores responsables.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Temporizador
+    (function(){
+      let s = 15*60; const el=document.getElementById('timerText');
+      const tick=()=>{const m=Math.floor(s/60).toString().padStart(2,'0');const ss=(s%60).toString().padStart(2,'0');el.textContent=`${m}:${ss}`;s=s>0?s-1:15*60;}
+      tick();setInterval(tick,1000);
+    })();
+
+    // Actividad simulada
+    (function(){
+      const el=document.getElementById('activityText');
+      const n=["María","José","Laura","Carlos","Ana","Miguel","Lucía","David","Fernanda","Andrés","Sofía","Daniel","Paula","Jorge","Camila","Valentina","Luis","Rosa","Alejandro","Marta"];
+      const c=["México","Argentina","Chile","España","Colombia","Perú","Ecuador","Uruguay","Bolivia","Venezuela","Costa Rica","Guatemala","El Salvador","Panamá","Paraguay","Honduras","Brasil","Nicaragua","Rep. Dominicana","Filipinas"];
+      let last='';
+      function pick(){
+        const combo=`${n[Math.floor(Math.random()*n.length)]} (${c[Math.floor(Math.random()*c.length)]})`;
+        if(combo===last)return pick();last=combo;return combo;
+      }
+      function act(){
+        const verbs=["acaba de adquirir Super Felino 🐾","se ha inscrito","compró el curso","aseguró su acceso","terminó su compra"];
+        el.textContent=`${pick()} ${verbs[Math.floor(Math.random()*verbs.length)]}`;
+        el.style.opacity=0;setTimeout(()=>el.style.opacity=1,150);
+      }
+      act();setInterval(act,6500);
+    })();
+
+    // Fade in
+    (function(){
+      const obs=new IntersectionObserver(e=>{e.forEach(i=>{if(i.isIntersecting)i.target.classList.add('show');})},{threshold:0.15});
+      document.querySelectorAll('.fade-in').forEach(x=>obs.observe(x));
+    })();
+  </script>
+</body>
+</html>
+
